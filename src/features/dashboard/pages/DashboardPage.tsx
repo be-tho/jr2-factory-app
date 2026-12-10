@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react'
 import {
   IconAlertTriangle,
   IconCalendar,
-  IconFileDescription,
   IconLayoutDashboard,
   IconPackage,
   IconScissors,
@@ -12,14 +11,13 @@ import {
 import { lazy, Suspense } from 'react'
 import { Link } from 'react-router-dom'
 import { ic } from '../../../lib/tabler'
-import { usePatronesQuery } from '../../patterns/hooks/usePatrones'
 import { useCortesQuery } from '../../production/hooks/useCortes'
 import { useProductsQuery } from '../../inventory/hooks/useProducts'
 import { SectionCard } from '../components/SectionCard'
 import { formatARS } from '../../sales/lib/pricing'
 import { SkeletonStats, SkeletonTable, SkeletonChart } from '../../../components/ui/SkeletonLoader'
-import { getMockProducts, getMockCortes, getMockPatrones } from '../lib/mockData'
-import type { CorteEstado, Product, Corte, Patron } from '../../../types/database'
+import { getMockProducts, getMockCortes } from '../lib/mockData'
+import type { CorteEstado, Corte } from '../../../types/database'
 
 const DashboardChartsSection = lazy(() =>
   import('../components/DashboardChartsSection').then((m) => ({ default: m.DashboardChartsSection })),
@@ -90,16 +88,14 @@ const ESTADO_BADGE: Record<CorteEstado, { bg: string; text: string }> = {
 export function DashboardPage() {
   const { data: realArticles = [], isPending: loadingArticles } = useProductsQuery()
   const { data: realCortes = [], isPending: loadingCortes } = useCortesQuery()
-  const { data: realPatrones = [], isPending: loadingPatrones } = usePatronesQuery()
   const [dateRange, setDateRange] = useState<{ start: string; end: string } | null>(null)
 
-  const useMock = realArticles.length === 0 && realCortes.length === 0 && realPatrones.length === 0
+  const useMock = realArticles.length === 0 && realCortes.length === 0
 
-  const articles = useMock ? (getMockProducts() as unknown as Product[]) : realArticles
+  const articles = useMock ? getMockProducts() : realArticles
   const cortes = useMock ? (getMockCortes() as unknown as Corte[]) : realCortes
-  const patrones = useMock ? (getMockPatrones() as unknown as Patron[]) : realPatrones
 
-  const loading = loadingArticles || loadingCortes || loadingPatrones
+  const loading = loadingArticles || loadingCortes
 
   // ─── Filtrar por rango de fechas ────────────────────────────────
   const filteredCortes = useMemo(() => {
@@ -162,11 +158,6 @@ export function DashboardPage() {
         .filter((c) => c.estado === 'en_proceso' || c.estado === 'pendiente')
         .reduce((sum, c) => sum + c.cantidad_total, 0),
     [filteredCortes],
-  )
-
-  const patronesActivos = useMemo(
-    () => patrones.filter((p) => p.activo).length,
-    [patrones],
   )
 
   const cortesEstadoData = useMemo(
@@ -254,7 +245,7 @@ export function DashboardPage() {
       </div>
 
       {loading ? (
-        <SkeletonStats count={4} />
+        <SkeletonStats count={3} />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <KpiCard
@@ -278,13 +269,6 @@ export function DashboardPage() {
             sub={stockBajo.length > 0 ? `Artículos con ≤${STOCK_BAJO_UMBRAL} unidades` : 'Todo en orden'}
             subColor={stockBajo.length > 0 ? 'text-amber-600 font-medium' : 'text-green-600 font-medium'}
             to="/inventario/articulos"
-          />
-          <KpiCard
-            icon={<IconFileDescription {...ic.stat} aria-hidden />}
-            label="Patrones activos"
-            value={patronesActivos}
-            sub={`${patrones.length - patronesActivos} inactivos`}
-            to="/produccion/patrones"
           />
         </div>
       )}

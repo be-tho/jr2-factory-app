@@ -20,10 +20,6 @@ const ROUTE_TITLES: Array<{ pattern: RegExp | string; title: string }> = [
   { pattern: /^\/produccion\/costureros\/[^/]+$/, title: 'Detalle Costurero' },
   { pattern: '/produccion/costureros/nuevo', title: 'Nuevo Costurero' },
   { pattern: '/produccion/costureros', title: 'Costureros' },
-  { pattern: /^\/produccion\/patrones\/[^/]+\/editar$/, title: 'Editar Patrón' },
-  { pattern: /^\/produccion\/patrones\/[^/]+$/, title: 'Detalle Patrón' },
-  { pattern: '/produccion/patrones/nuevo', title: 'Nuevo Patrón' },
-  { pattern: '/produccion/patrones', title: 'Patrones' },
   { pattern: /^\/inventario\/articulos\/[^/]+\/editar$/, title: 'Editar Artículo' },
   { pattern: /^\/inventario\/articulos\/[^/]+$/, title: 'Detalle Artículo' },
   { pattern: '/inventario/articulos/nuevo', title: 'Nuevo Artículo' },
@@ -142,18 +138,6 @@ const EditarCostureroPage = lazy(() =>
 const CostureroDetailPage = lazy(() =>
   import('../features/production/pages/CostureroDetailPage').then((m) => ({ default: m.CostureroDetailPage })),
 )
-const PatronesPage = lazy(() =>
-  import('../features/patterns/pages/PatronesPage').then((m) => ({ default: m.PatronesPage })),
-)
-const NuevoPatronPage = lazy(() =>
-  import('../features/patterns/pages/NuevoPatronPage').then((m) => ({ default: m.NuevoPatronPage })),
-)
-const PatronDetailPage = lazy(() =>
-  import('../features/patterns/pages/PatronDetailPage').then((m) => ({ default: m.PatronDetailPage })),
-)
-const EditarPatronPage = lazy(() =>
-  import('../features/patterns/pages/EditarPatronPage').then((m) => ({ default: m.EditarPatronPage })),
-)
 const AdminUsersPage = lazy(() =>
   import('../features/admin/pages/AdminUsersPage').then((m) => ({ default: m.AdminUsersPage })),
 )
@@ -221,10 +205,6 @@ export function AppRouter() {
             <Route path="/produccion/costureros/nuevo" element={<NuevoCostureroPage />} />
             <Route path="/produccion/costureros/:id" element={<CostureroDetailPage />} />
             <Route path="/produccion/costureros/:id/editar" element={<EditarCostureroPage />} />
-            <Route path="/produccion/patrones" element={<PatronesPage />} />
-            <Route path="/produccion/patrones/nuevo" element={<NuevoPatronPage />} />
-            <Route path="/produccion/patrones/:id/editar" element={<EditarPatronPage />} />
-            <Route path="/produccion/patrones/:id" element={<PatronDetailPage />} />
             <Route path="/inventario/articulos" element={<ArticulosPage />} />
             <Route path="/inventario/articulos/nuevo" element={<NuevoArticuloPage />} />
             <Route path="/inventario/articulos/:id/editar" element={<EditarArticuloPage />} />

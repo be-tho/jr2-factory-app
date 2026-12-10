@@ -46,8 +46,6 @@ export default defineConfig([
       'src/features/inventory/pages/NuevoArticuloPage.tsx',
       'src/features/inventory/services/articulo-imagenes.service.ts',
       'src/features/inventory/services/products.service.ts',
-      'src/features/patterns/pages/PatronDetailPage.tsx',
-      'src/features/patterns/services/patrones.service.ts',
       'src/features/production/components/CorteForm.tsx',
       'src/features/production/pages/CorteDetailPage.tsx',
       'src/features/production/pages/EditarCortePage.tsx',

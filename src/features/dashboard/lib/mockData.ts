@@ -1,4 +1,4 @@
-import type { CorteEstado, Product, Patron } from '../../../types/database'
+import type { Product } from '../../../types/database'
 
 // ─── Mock Artículos ────────────────────────────────────────────────────
 
@@ -120,7 +120,6 @@ export function getMockProducts(): Product[] {
     },
   ]
 }
-
 // ─── Mock Cortes ────────────────────────────────────────────────────────
 
 interface MockCorteArticulo {
@@ -147,7 +146,7 @@ export function getMockCortes(): (Omit<import('../../../types/database').Corte, 
       tipo_tela: 'Algodón',
       cantidad_total: 50,
       costureros: 'María González',
-      estado: 'en_proceso' as CorteEstado,
+      estado: 'en_proceso',
       fecha: '2026-04-25',
       descripcion: 'Corte inicial de remeras',
       imagen_path: null,
@@ -167,7 +166,7 @@ export function getMockCortes(): (Omit<import('../../../types/database').Corte, 
       tipo_tela: 'Lino',
       cantidad_total: 30,
       costureros: 'Juan Pérez',
-      estado: 'pendiente' as CorteEstado,
+      estado: 'pendiente',
       fecha: '2026-04-28',
       descripcion: 'Corte de camisas formal',
       imagen_path: null,
@@ -187,7 +186,7 @@ export function getMockCortes(): (Omit<import('../../../types/database').Corte, 
       tipo_tela: 'Gabardina',
       cantidad_total: 40,
       costureros: 'Ana López',
-      estado: 'completado' as CorteEstado,
+      estado: 'completado',
       fecha: '2026-04-20',
       descripcion: 'Corte de pantalones',
       imagen_path: null,
@@ -207,7 +206,7 @@ export function getMockCortes(): (Omit<import('../../../types/database').Corte, 
       tipo_tela: 'Viscosa',
       cantidad_total: 25,
       costureros: null,
-      estado: 'pendiente' as CorteEstado,
+      estado: 'pendiente',
       fecha: '2026-04-30',
       descripcion: 'Corte de vestidos',
       imagen_path: null,
@@ -226,7 +225,7 @@ export function getMockCortes(): (Omit<import('../../../types/database').Corte, 
       tipo_tela: 'Felpilla',
       cantidad_total: 35,
       costureros: 'María González',
-      estado: 'cancelado' as CorteEstado,
+      estado: 'cancelado',
       fecha: '2026-04-15',
       descripcion: 'Corte cancelado',
       imagen_path: null,
@@ -238,77 +237,6 @@ export function getMockCortes(): (Omit<import('../../../types/database').Corte, 
       colores: [
         { id: 'col-8', color: 'Gris', cantidad: 35 },
       ],
-    },
-  ]
-}
-
-// ─── Mock Patrones ──────────────────────────────────────────────────────
-
-export function getMockPatrones(): Patron[] {
-  return [
-    {
-      id: 'mock-patron-1',
-      articulo_id: 'mock-1',
-      nombre: 'Patrón Remera Classic',
-      descripcion: 'Patrón base para remera básica',
-      storage_path: '/patrones/remera-classic.pdf',
-      image_path: null,
-      file_name: 'remera-classic.pdf',
-      file_size: 2500000,
-      file_type: 'application/pdf',
-      activo: true,
-      created_at: '2026-01-15T10:00:00Z',
-      updated_at: '2026-01-15T10:00:00Z',
-      articulo_nombre: 'Remera Básica Classic',
-      articulo_sku: 'REM-001',
-    },
-    {
-      id: 'mock-patron-2',
-      articulo_id: 'mock-2',
-      nombre: 'Patrón Camisa Slim',
-      descripcion: 'Patrón para camisa corte slim',
-      storage_path: '/patrones/camisa-slim.pdf',
-      image_path: null,
-      file_name: 'camisa-slim.pdf',
-      file_size: 3200000,
-      file_type: 'application/pdf',
-      activo: true,
-      created_at: '2026-02-10T10:00:00Z',
-      updated_at: '2026-02-10T10:00:00Z',
-      articulo_nombre: 'Camisa Formal Slim',
-      articulo_sku: 'CAM-002',
-    },
-    {
-      id: 'mock-patron-3',
-      articulo_id: 'mock-3',
-      nombre: 'Patrón Pantalón Chino',
-      descripcion: 'Patrón base para pantalón chino',
-      storage_path: '/patrones/pantalon-chino.pdf',
-      image_path: null,
-      file_name: 'pantalon-chino.pdf',
-      file_size: 2800000,
-      file_type: 'application/pdf',
-      activo: false,
-      created_at: '2026-01-20T10:00:00Z',
-      updated_at: '2026-03-15T10:00:00Z',
-      articulo_nombre: 'Pantalón Chino',
-      articulo_sku: 'PAN-003',
-    },
-    {
-      id: 'mock-patron-4',
-      articulo_id: 'mock-4',
-      nombre: 'Patrón Vestido Floral',
-      descripcion: 'Patrón para vestido floral midi',
-      storage_path: '/patrones/vestido-floral.pdf',
-      image_path: null,
-      file_name: 'vestido-floral.pdf',
-      file_size: 3500000,
-      file_type: 'application/pdf',
-      activo: true,
-      created_at: '2026-03-05T10:00:00Z',
-      updated_at: '2026-03-05T10:00:00Z',
-      articulo_nombre: 'Vestido Floral Midi',
-      articulo_sku: 'VES-004',
     },
   ]
 }

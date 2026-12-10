@@ -2,7 +2,7 @@
 
 # 🏭 JR2 Moda · Factory App
 
-**Sistema web de gestión operativa** para inventario, producción (cortes, costureros, patrones), envíos y administración de usuarios — pensado para el día a día de la fábrica.
+**Sistema web de gestión operativa** para inventario, producción (cortes y costureros), envíos y administración de usuarios — pensado para el día a día de la fábrica.
 
 [![Node.js](https://img.shields.io/badge/node-%3E%3D20.19.0-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
@@ -34,7 +34,7 @@
 |--------|-----------|
 | 📊 **Dashboard** | Indicadores y resumen operativo |
 | 📦 **Inventario** | Artículos, categorías, temporadas (altas, edición, detalle) |
-| ✂️ **Producción** | Cortes, costureros, patrones de moldería |
+| ✂️ **Producción** | Cortes y costureros |
 | 🚚 **Envíos** | Direcciones / clientes de envío (CRUD) |
 | 👤 **Cuenta** | Perfil de usuario |
 | 🔐 **Auth** | Login y registro (rutas públicas / protegidas) |

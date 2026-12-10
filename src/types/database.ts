@@ -82,28 +82,6 @@ export interface ProductImage {
   created_at: string
 }
 
-/** `public.patrones` — fila cruda de la tabla. */
-export interface PatronRow {
-  id: string
-  articulo_id: string
-  nombre: string
-  descripcion: string | null
-  storage_path: string
-  image_path: string | null
-  file_name: string
-  file_size: number | null
-  file_type: string | null
-  activo: boolean
-  created_at: string
-  updated_at: string
-}
-
-/** Modelo de vista para listados y fichas (incluye datos del artículo vinculado). */
-export interface Patron extends PatronRow {
-  articulo_nombre: string
-  articulo_sku: string
-}
-
 // ─── Cortes Textiles ───────────────────────────────────────────────────────────
 
 export type CorteEstado = 'pendiente' | 'en_proceso' | 'completado' | 'cancelado'

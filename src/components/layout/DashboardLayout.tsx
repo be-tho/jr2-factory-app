@@ -13,7 +13,6 @@ import {
   IconLogout,
   IconMenu2,
   IconPackage,
-  IconRuler,
   IconScissors,
   IconShoppingBag,
   IconShoppingCart,
@@ -135,10 +134,6 @@ const SidebarNav = memo(function SidebarNav({ onNavigate }: NavBlockProps) {
             <NavLink to="/produccion/costureros" className={subItemClass} onClick={onNavigate}>
               <IconUsers {...ic.navSub} aria-hidden />
               Costureros
-            </NavLink>
-            <NavLink to="/produccion/patrones" className={subItemClass} onClick={onNavigate}>
-              <IconRuler {...ic.navSub} aria-hidden />
-              Patrones
             </NavLink>
           </div>
         </NavCollapsible>
