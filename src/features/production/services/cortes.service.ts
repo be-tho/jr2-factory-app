@@ -164,7 +164,11 @@ export async function createCorte(input: NewCorteInput): Promise<{ data: Corte |
 
   if (corteError) return { data: null, error: new Error(corteError.message) }
 
-  const corteId = (corteData as { id: string }).id
+  if (!corteData || typeof corteData.id !== 'string') {
+    return { data: null, error: new Error('No se pudo obtener el identificador del corte.') }
+  }
+
+  const corteId = corteData.id
 
   if (input.articulo_ids.length > 0) {
     const { error: artError } = await supabase.from('corte_articulos').insert(

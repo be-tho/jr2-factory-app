@@ -74,7 +74,7 @@ function parseOrdenRow(raw: Record<string, unknown>): OrdenVentaRow | null {
     cliente_telefono,
     medio_pago,
     total: num(raw.total),
-    estado: estado as OrdenVentaEstado,
+    estado,
     pagado_at,
     created_by,
     created_at,
@@ -170,7 +170,11 @@ export async function createOrdenVenta(
     return { data: null, error: new Error(e1?.message ?? 'No se pudo crear la orden.') }
   }
 
-  const ordenId = (orden as { id: string }).id
+  if (typeof orden.id !== 'string') {
+    return { data: null, error: new Error('No se pudo obtener el identificador de la orden.') }
+  }
+
+  const ordenId = orden.id
 
   const rows = input.items.map((i) => ({
     orden_id: ordenId,
