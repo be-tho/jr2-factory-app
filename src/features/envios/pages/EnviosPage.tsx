@@ -10,10 +10,11 @@ import {
   IconX,
   IconCheck,
 } from '@tabler/icons-react'
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { SimplePagination } from '../../../components/ui/SimplePagination'
 import { PROVINCIAS_ARGENTINA } from '../../../lib/argentina-provincias'
+import { normalizeForSearch } from '../../../lib/normalize'
 import { ic } from '../../../lib/tabler'
 import {
   useClientesEnvioQuery,
@@ -88,26 +89,29 @@ export function EnviosPage() {
   const page = Number(searchParams.get('page') ?? '1')
   const [deleteTarget, setDeleteTarget] = useState<ClienteEnvio | null>(null)
 
-  const updateFilters = (next: Partial<{ q: string; provincia: string; estado: FiltroActivo; page: number }>) => {
-    const params = new URLSearchParams(searchParams)
-    const nextSearch = next.q ?? search
-    if (nextSearch.trim()) params.set('q', nextSearch.trim())
-    else params.delete('q')
+  const updateFilters = useCallback(
+    (next: Partial<{ q: string; provincia: string; estado: FiltroActivo; page: number }>) => {
+      const params = new URLSearchParams(searchParams)
+      const nextSearch = next.q ?? search
+      if (nextSearch.trim()) params.set('q', nextSearch)
+      else params.delete('q')
 
-    const nextProvincia = next.provincia ?? provinciaFiltro
-    if (nextProvincia) params.set('provincia', nextProvincia)
-    else params.delete('provincia')
+      const nextProvincia = next.provincia ?? provinciaFiltro
+      if (nextProvincia) params.set('provincia', nextProvincia)
+      else params.delete('provincia')
 
-    const nextEstado = next.estado ?? filtro
-    if (nextEstado === 'activos') params.delete('estado')
-    else params.set('estado', nextEstado)
+      const nextEstado = next.estado ?? filtro
+      if (nextEstado === 'activos') params.delete('estado')
+      else params.set('estado', nextEstado)
 
-    const nextPage = next.page ?? page
-    if (nextPage <= 1) params.delete('page')
-    else params.set('page', String(nextPage))
+      const nextPage = next.page ?? page
+      if (nextPage <= 1) params.delete('page')
+      else params.set('page', String(nextPage))
 
-    setSearchParams(params, { replace: true })
-  }
+      setSearchParams(params, { replace: true })
+    },
+    [searchParams, search, provinciaFiltro, filtro, page, setSearchParams],
+  )
 
   const filtered = useMemo(() => {
     return rows.filter((r) => {
@@ -116,16 +120,22 @@ export function EnviosPage() {
 
       const matchProv = !provinciaFiltro || r.provincia === provinciaFiltro
 
-      const q = search.trim().toLowerCase()
-      const matchSearch =
-        !q ||
-        r.nombre_empresa.toLowerCase().includes(q) ||
-        r.direccion.toLowerCase().includes(q) ||
-        r.zonas_envio.toLowerCase().includes(q) ||
-        r.localidad?.toLowerCase().includes(q) ||
-        r.telefono?.toLowerCase().includes(q) ||
-        r.observaciones?.toLowerCase().includes(q) ||
-        r.horario_atencion?.toLowerCase().includes(q)
+      const queryTerms = normalizeForSearch(search).split(/\s+/).filter(Boolean)
+      const searchableText = normalizeForSearch(
+        [
+          r.nombre_empresa,
+          r.direccion,
+          r.zonas_envio,
+          r.localidad,
+          r.provincia,
+          r.telefono,
+          r.observaciones,
+          r.horario_atencion,
+        ]
+          .filter(Boolean)
+          .join(' '),
+      )
+      const matchSearch = queryTerms.every((term) => searchableText.includes(term))
 
       return matchFiltro && matchProv && matchSearch
     })
@@ -139,7 +149,7 @@ export function EnviosPage() {
     if (safePage !== normalizedPage) {
       updateFilters({ page: safePage })
     }
-  }, [safePage, normalizedPage])
+  }, [safePage, normalizedPage, updateFilters])
 
   const pageRows = useMemo(() => {
     const start = (safePage - 1) * PAGE_SIZE
