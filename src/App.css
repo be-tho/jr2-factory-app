@@ -1,3 +1,8 @@
 /* Tipografía: DM Sans vía @fontsource (WOFF2, subset latino) — import en main.tsx */
 @import "tailwindcss";
 @import "./index.css";
+
+button:not(:disabled),
+[role='button']:not([aria-disabled='true']) {
+  cursor: pointer;
+}

@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { DashboardLayout } from '../components/layout/DashboardLayout'
-import { AdminRoute, ProtectedRoute, PublicRoute } from './guards'
+import { AdminRoute, ProtectedRoute, PublicRoute, VivosRoute } from './guards'
 
 const APP_NAME = 'JR2-MODA'
 
@@ -42,6 +42,14 @@ const ROUTE_TITLES: Array<{ pattern: RegExp | string; title: string }> = [
   { pattern: /^\/ventas\/ordenes\/[^/]+$/, title: 'Editar orden de venta' },
   { pattern: '/ventas/ordenes', title: 'Órdenes de venta' },
   { pattern: '/ventas', title: 'Ventas' },
+  { pattern: '/vivos/configuracion', title: 'Configuración de vivos' },
+  { pattern: /^\/vivos\/[^/]+\/resumen$/, title: 'Resumen del vivo' },
+  { pattern: /^\/vivos\/[^/]+\/ordenes\/[^/]+$/, title: 'Orden de pedido' },
+  { pattern: /^\/vivos\/[^/]+\/bolsas\/[^/]+$/, title: 'Bolsa de vivo' },
+  { pattern: /^\/vivos\/[^/]+$/, title: 'Detalle de vivo' },
+  { pattern: '/vivos', title: 'Vivos TikTok' },
+  { pattern: '/vivos/armado', title: 'Lista para armar' },
+  { pattern: '/vivos/historial', title: 'Historial de vivos' },
   { pattern: '/usuarios', title: 'Usuarios' },
 ]
 
@@ -171,6 +179,30 @@ const OrdenVentaDetailPage = lazy(() =>
 const ComprobanteVentaPage = lazy(() =>
   import('../features/sales/pages/ComprobanteVentaPage').then((m) => ({ default: m.ComprobanteVentaPage })),
 )
+const VivosPage = lazy(() =>
+  import('../features/vivos/pages/VivosPage').then((m) => ({ default: m.VivosPage })),
+)
+const VivoDetailPage = lazy(() =>
+  import('../features/vivos/pages/VivoDetailPage').then((m) => ({ default: m.VivoDetailPage })),
+)
+const BolsaDetailPage = lazy(() =>
+  import('../features/vivos/pages/BolsaDetailPage').then((m) => ({ default: m.BolsaDetailPage })),
+)
+const ConfiguracionVivosPage = lazy(() =>
+  import('../features/vivos/pages/ConfiguracionVivosPage').then((m) => ({ default: m.ConfiguracionVivosPage })),
+)
+const ArmadoVivosPage = lazy(() =>
+  import('../features/vivos/pages/ArmadoVivosPage').then((m) => ({ default: m.ArmadoVivosPage })),
+)
+const HistorialVivosPage = lazy(() =>
+  import('../features/vivos/pages/HistorialVivosPage').then((m) => ({ default: m.HistorialVivosPage })),
+)
+const ResumenVivoPage = lazy(() =>
+  import('../features/vivos/pages/ResumenVivoPage').then((m) => ({ default: m.ResumenVivoPage })),
+)
+const OrdenVivoPage = lazy(() =>
+  import('../features/vivos/pages/OrdenVivoPage').then((m) => ({ default: m.OrdenVivoPage })),
+)
 
 function RouteFallback() {
   return (
@@ -226,6 +258,18 @@ export function AppRouter() {
             <Route path="/ventas/ordenes/:id" element={<OrdenVentaDetailPage />} />
             <Route path="/ventas/ordenes" element={<VentasOrdenesActivasPage />} />
             <Route path="/ventas" element={<VentasPage />} />
+            <Route element={<VivosRoute />}>
+              <Route path="/vivos" element={<VivosPage />} />
+              <Route path="/vivos/armado" element={<ArmadoVivosPage />} />
+              <Route path="/vivos/historial" element={<HistorialVivosPage />} />
+              <Route path="/vivos/:vivoId" element={<VivoDetailPage />} />
+              <Route path="/vivos/:vivoId/resumen" element={<ResumenVivoPage />} />
+              <Route path="/vivos/:vivoId/bolsas/:bolsaId" element={<BolsaDetailPage />} />
+              <Route path="/vivos/:vivoId/ordenes/:bolsaId" element={<OrdenVivoPage />} />
+              <Route element={<AdminRoute />}>
+                <Route path="/vivos/configuracion" element={<ConfiguracionVivosPage />} />
+              </Route>
+            </Route>
             <Route path="/cuenta" element={<CuentaPage />} />
             <Route element={<AdminRoute />}>
               <Route path="/usuarios" element={<AdminUsersPage />} />

@@ -67,6 +67,22 @@ export function AdminRoute() {
   return <Outlet />
 }
 
+export function VivosRoute() {
+  const { data: profile, isPending } = useProfileQuery()
+
+  if (isPending) {
+    return (
+      <p className="bg-brand-canvas p-6 text-sm text-brand-ink-muted">Cargando...</p>
+    )
+  }
+
+  if (profile?.role !== 'admin' && profile?.role !== 'operador') {
+    return <Navigate to="/dashboard" replace />
+  }
+
+  return <Outlet />
+}
+
 export function PublicRoute() {
   const { session, loading } = useSession()
 

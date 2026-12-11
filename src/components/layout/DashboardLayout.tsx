@@ -9,11 +9,14 @@ import {
   IconCreditCard,
   IconHistory,
   IconLayoutDashboard,
+  IconLivePhoto,
+  IconClipboardCheck,
   IconStack,
   IconLogout,
   IconMenu2,
   IconPackage,
   IconScissors,
+  IconSettings,
   IconShoppingBag,
   IconShoppingCart,
   IconTag,
@@ -88,6 +91,7 @@ const SidebarNav = memo(function SidebarNav({ onNavigate }: NavBlockProps) {
     location.pathname.startsWith('/inventario'),
   )
   const [ventasOpen, setVentasOpen] = useState(() => location.pathname.startsWith('/ventas'))
+  const [vivosOpen, setVivosOpen] = useState(() => location.pathname.startsWith('/vivos'))
   const { data: profile } = useProfileQuery()
 
   const itemClass = itemClassFn
@@ -181,6 +185,52 @@ const SidebarNav = memo(function SidebarNav({ onNavigate }: NavBlockProps) {
         <IconTruck {...ic.nav} aria-hidden />
         Envíos
       </NavLink>
+
+      {(profile?.role === 'admin' || profile?.role === 'operador') && (
+        <div>
+          <button
+            type="button"
+            className={`flex w-full items-center gap-2.5 rounded-md px-3 py-2.5 text-left text-base font-bold transition-colors duration-150 ${
+              location.pathname.startsWith('/vivos')
+                ? 'bg-brand-primary-subtle text-brand-primary'
+                : 'text-brand-ink-muted hover:bg-brand-primary-ghost hover:text-brand-primary'
+            }`}
+            aria-expanded={vivosOpen}
+            onClick={() => setVivosOpen((open) => !open)}
+          >
+            <IconLivePhoto {...ic.nav} aria-hidden />
+            <span className="min-w-0 flex-1">Vivos TikTok</span>
+            <IconChevronDown
+              aria-hidden
+              size={16}
+              stroke={1.5}
+              className={`shrink-0 text-brand-ink-faint transition-transform duration-200 ease-out ${vivosOpen ? 'rotate-180' : ''}`}
+            />
+          </button>
+          <NavCollapsible open={vivosOpen}>
+            <div className="mt-1 flex flex-col gap-0.5">
+              <NavLink to="/vivos" end className={subItemClass} onClick={onNavigate}>
+                <IconLivePhoto {...ic.navSub} aria-hidden />
+                Vivos
+              </NavLink>
+              <NavLink to="/vivos/armado" className={subItemClass} onClick={onNavigate}>
+                <IconClipboardCheck {...ic.navSub} aria-hidden />
+                Para armar
+              </NavLink>
+              <NavLink to="/vivos/historial" className={subItemClass} onClick={onNavigate}>
+                <IconHistory {...ic.navSub} aria-hidden />
+                Historial
+              </NavLink>
+              {profile.role === 'admin' && (
+                <NavLink to="/vivos/configuracion" className={subItemClass} onClick={onNavigate}>
+                  <IconSettings {...ic.navSub} aria-hidden />
+                  Configuración
+                </NavLink>
+              )}
+            </div>
+          </NavCollapsible>
+        </div>
+      )}
 
       <div>
         <button

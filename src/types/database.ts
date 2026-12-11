@@ -1,4 +1,4 @@
-export type AppRole = 'admin' | 'gerente' | 'ventas' | 'produccion' | 'inventario'
+export type AppRole = 'admin' | 'gerente' | 'ventas' | 'operador' | 'produccion' | 'inventario'
 
 /** `public.profiles` — extiende auth.users con datos del usuario. */
 export interface Profile {
@@ -206,5 +206,127 @@ export interface OrdenVentaItemRow {
   sku_articulo: string | null
   cantidad: number
   precio_unitario: number
+  subtotal: number
+}
+
+// ─── Vivos TikTok ────────────────────────────────────────────────────────────
+
+export type VivoEstado = 'abierto' | 'cerrado'
+export type VivoBolsaEstado = 'abierta' | 'cerrada' | 'pagada' | 'armada' | 'enviada' | 'cancelada'
+export type VivoEstadoPago = 'pendiente' | 'parcial' | 'pagada'
+export type VivoMetodoPago = 'transferencia' | 'efectivo' | 'otro'
+
+export interface VivoRow {
+  id: string
+  nombre: string
+  fecha: string
+  estado: VivoEstado
+  created_by: string
+  created_at: string
+  updated_at: string
+}
+
+export interface VivoConfiguracionRow {
+  clave: string
+  valor: number
+  updated_by: string
+  updated_at: string
+}
+
+export interface VivoPromoRow {
+  id: string
+  articulo_id: string
+  cantidad_combo: number
+  precio_combo: number
+  activa: boolean
+  created_by: string
+  created_at: string
+  updated_at: string
+}
+
+export interface VivoBolsaRow {
+  id: string
+  vivo_id: string
+  usuario_tiktok: string
+  clienta_nombre: string | null
+  telefono: string | null
+  direccion: string | null
+  notas: string | null
+  estado: VivoBolsaEstado
+  estado_pago: VivoEstadoPago
+  sena_requerida: number
+  total: number
+  pagado_total: number
+  saldo_a_favor: number
+  decision_sena: 'retenida' | 'devuelta' | null
+  motivo_cancelacion: string | null
+  cerrada_at: string | null
+  cerrada_by: string | null
+  reabierta_at: string | null
+  reabierta_by: string | null
+  enviada_at: string | null
+  enviada_by: string | null
+  datos_envio: string | null
+  created_by: string
+  created_at: string
+  updated_at: string
+}
+
+export interface VivoBolsaItemRow {
+  id: string
+  bolsa_id: string
+  articulo_id: string
+  cantidad: number
+  precio_unitario: number
+  combo_cantidad: number | null
+  combo_precio: number | null
+  subtotal: number
+  armado: boolean
+  armado_at: string | null
+  armado_by: string | null
+  added_by: string
+  created_at: string
+  updated_at: string
+}
+
+export interface VivoPagoRow {
+  id: string
+  vivo_id: string
+  bolsa_id: string | null
+  usuario_tiktok: string
+  tipo: 'sena' | 'pago'
+  monto: number
+  metodo: VivoMetodoPago
+  referencia: string | null
+  fecha: string
+  estado: 'provisional' | 'aplicado' | 'anulado'
+  idempotency_key: string
+  registrado_por: string
+  anulado_at: string | null
+  anulado_por: string | null
+  motivo_anulacion: string | null
+  created_at: string
+}
+
+export interface VivoOrdenRow {
+  id: string
+  numero: string
+  bolsa_id: string
+  estado: 'generada' | 'en_revision' | 'armada' | 'enviada' | 'anulada'
+  generated_by: string
+  generated_at: string
+  updated_at: string
+}
+
+export interface VivoOrdenItemRow {
+  id: string
+  orden_id: string
+  articulo_id: string
+  nombre_articulo: string
+  codigo_articulo: string
+  cantidad: number
+  precio_unitario: number
+  combo_cantidad: number | null
+  combo_precio: number | null
   subtotal: number
 }

@@ -36,6 +36,7 @@
 | 📦 **Inventario** | Artículos, categorías, temporadas (altas, edición, detalle) |
 | ✂️ **Producción** | Cortes y costureros |
 | 🚚 **Envíos** | Direcciones / clientes de envío (CRUD) |
+| 🎥 **Vivos TikTok** | Bolsas, señas, combos, pagos, armado, órdenes e historial |
 | 👤 **Cuenta** | Perfil de usuario |
 | 🔐 **Auth** | Login y registro (rutas públicas / protegidas) |
 | 👥 **Admin** | Gestión de usuarios (solo rol administrador) |
@@ -61,6 +62,7 @@
 | Iconos UI | Tabler Icons |
 | Animación | Framer Motion |
 | Lint | ESLint 9 + typescript-eslint |
+| Tests | Vitest |
 
 Iconos de la PWA generados con **`npm run generate-icons`** (Sharp).
 
@@ -106,6 +108,7 @@ npm run dev
 | `npm run build` | `tsc -b` + build de producción |
 | `npm run preview` | Vista previa del build estático |
 | `npm run lint` | ESLint en todo el proyecto |
+| `npm run test` | Tests unitarios |
 | `npm run generate-icons` | Regenera los PNG de marca desde el SVG base |
 
 ---
